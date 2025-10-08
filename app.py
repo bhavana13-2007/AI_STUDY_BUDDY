@@ -1,24 +1,21 @@
-# app.py
-
 import os
 import gradio as gr
 from google import genai
 
-# 1. Load the API Key securely from an Environment Variable.
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 
-# 2. Crucial Check: Stop the app if the key is missing.
 if not GEMINI_API_KEY:
     raise ValueError(
-        AIzaSyCiOgZqoxSZF34WfUHgQy-HfA98KKbwvKo
+        "GEMINI_API_KEY environment variable is not set. "
+        "You must set this key securely on your deployment platform's configuration page (e.g., Render, Hugging Face Spaces)."
     )
 
-# 3. Initialize the Gemini client.
 try:
     client = genai.Client(api_key=GEMINI_API_KEY)
 except Exception as e:
     print(f"Error initializing Gemini client: {e}")
     raise
+
 
 def study_buddy_response(user_prompt, history):
     try:
@@ -29,6 +26,7 @@ def study_buddy_response(user_prompt, history):
         return response.text
     except Exception as e:
         return f"API ERROR: {e}"
+
 
 gr_interface = gr.ChatInterface(
     fn=study_buddy_response,
