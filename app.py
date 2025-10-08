@@ -10,8 +10,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 # 2. Crucial Check: Stop the app if the key is missing.
 if not GEMINI_API_KEY:
     raise ValueError(
-        "GEMINI_API_KEY environment variable is not set. "
-        "You must set this key securely on your deployment platform's configuration page."
+        AIzaSyCiOgZqoxSZF34WfUHgQy-HfA98KKbwvKo
     )
 
 # 3. Initialize the Gemini client.
