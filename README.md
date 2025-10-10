@@ -22,7 +22,7 @@ The project needs these two files:
 **YOU MUST NOT** put your Gemini API Key in the code. Instead, set it securely as a secret environment variable on your deployment platform:
 
 * **Variable Name:** `GEMINI_API_KEY`
-* **Value:** XXXXXXXXXXXXXXXXXXXXXX
+* **Value:** In secret of Huggingface spaces
 
 ### 3. Deployment Commands
 
